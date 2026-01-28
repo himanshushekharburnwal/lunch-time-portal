@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>SBI Online</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+  }
+  .header {
+    background: #0a3d91;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .box {
+    max-width: 360px;
+    margin: 90px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 6px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    text-align: center;
+  }
+  .msg {
+    color: #c40000;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 20px 0;
+    line-height: 1.5;
+  }
+  .timer {
+    font-size: 16px;
+    color: #333;
+    margin-top: 10px;
+  }
+  .note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  SBI ONLINE PORTAL
+</div>
+
+<div class="box">
+  <div class="msg">
+    Server bhi lunch pe gaya hai 🍛<br>
+    Abhi lunch time hai, baad me aana
+  </div>
+
+  <div class="timer" id="timer">
+    Portal will open in 15:00
+  </div>
+
+  <div class="note">
+    ⚠️ Demo Page – Official SBI / IBPS website nahi hai
+  </div>
+</div>
+
+<script>
+  let time = 15 * 60; // 15 minutes
+
+  setInterval(() => {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    document.getElementById("timer").innerHTML =
+      "Portal will open in " +
+      minutes.toString().padStart(2, '0') + ":" +
+      seconds.toString().padStart(2, '0');
+    if (time > 0) time--;
+  }, 1000);
+</script>
+
+</body>
+</html>
